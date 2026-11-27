@@ -1,0 +1,1 @@
+print("mohamed va carri la python pejckznroiegqhôehi")
