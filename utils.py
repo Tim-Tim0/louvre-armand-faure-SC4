@@ -5,7 +5,7 @@ def chemin(nom) :
 import json
 
 def charger_fichier(nom) :
-    with open( chemin(nom), endcoding='utf-8')
+    with open(chemin(nom), endcoding='utf-8')
         return json.load(charger_fichier())
     
 
