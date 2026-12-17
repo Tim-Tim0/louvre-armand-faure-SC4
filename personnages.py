@@ -17,11 +17,16 @@ def _lire_personnages(nom_fichier):
 
     return tuple(personnages)
 
-VISITEURS = print(_lire_personnages("visiteurs"))
-EMPLOYES = print(_lire_personnages("employes"))
+VISITEURS = _lire_personnages("visiteurs")
+EMPLOYES = _lire_personnages("employes")
 
 CODES={}
-for i in _lire_personnages("codes"):
-    CODES[VISITEURS]=(personnage["code"],personnage["nom"])
+for personnage in VISITEURS :
+    CODES[personnage[0]] = personnage[1]
+
+for personnage in EMPLOYES :
+    CODES[personnage[0]] = personnage[1]
+
+
 
 
