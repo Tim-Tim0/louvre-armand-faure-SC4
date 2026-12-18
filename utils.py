@@ -2,8 +2,14 @@ import os
 import json
 
 
+
+
 def chemin(nom):
-    return os.path.join("./data/"+ nom+".json")
+    chemin_fichier = "data/" + nom
+    if  os.path.exists(chemin_fichier):
+        return chemin_fichier
+    else:
+        None
 
 
 def charger_fichier(nom):
@@ -27,5 +33,22 @@ def remplacer_rapport(contenu):
 
 
 def trier(scores):
-    pass
+    def trier(scores:{}):
+        liste:[]
+        for code in scores:
+            liste.append((code, scores[code]))
+        for i in range(len(liste)):
+            for j in range(i + 1, len(liste)):
+                if liste[j][1] > liste[i][1]:
+                    temp = liste[i]
+                    liste[i] = liste[j]
+                    liste[j] = temp
+        return liste
+
+
+
+
+
+
+
         
