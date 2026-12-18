@@ -14,4 +14,4 @@ def verifier():
     print("sauvegarde")
 
 
-verifier()
+verifier().
