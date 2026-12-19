@@ -5,7 +5,11 @@ import json
 
 
 def chemin(nom):
-    return "data/" + nom
+    chemin_fichier = "data/" + nom
+    if  os.path.exists(chemin_fichier):
+        return chemin_fichier
+    else:
+        None
 
 
 def charger_fichier(nom):
@@ -40,6 +44,8 @@ def trier(scores):
                     liste[i] = liste[j]
                     liste[j] = temp
         return liste
+
+
 
 
 

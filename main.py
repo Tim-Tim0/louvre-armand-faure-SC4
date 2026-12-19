@@ -26,8 +26,8 @@ def main():
     titre()
     time.sleep(1)
     print("Bone chance detective",nom)
+    return detective
 
-main()
 
 
 

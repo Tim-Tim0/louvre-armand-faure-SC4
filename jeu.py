@@ -1,6 +1,22 @@
 import random
+from idlelib import zzdummy
+
 import utils
 import personnages
+import main
+detective = {
+    "nom": "Paul",
+    "chapitre": 3,
+    "score": 35,
+    "suspects_identifies": ["kki","mimi"],
+    "indices_trouves": []
+}
+
+verite = {
+    "type_affaire": "voleur_unique"
+}
+
+
 
 def entrer():
     print("Appuyez sur Entrée pour continuer")
@@ -12,15 +28,19 @@ def _generer_partie():
                              #Choisir un coupable princiapl parmis les visiteurs
     if affaires=="faux_vol":
         coupable_principal=None
+
     else:
         coupable_principal=random.choice(utils.charger_fichier("visiteurs.json"))
         coupable_principal=coupable_principal["code"]
+
                                   #chosir si necessaire un complice parmi les emplyés si affaire a un vol avec complice
     if affaires=="voleur_complice":
         complice=random.choice(utils.charger_fichier("employes.json"))
         complice=complice["code"]
+
     else:
         complice=None
+
                                 #choisir une personne innconcente parmi les visiteurs lorsque c une mise en scene
     if affaires=="mise_en_scene":
         innocente = coupable_principal
@@ -47,6 +67,17 @@ def _generer_partie():
     return verite
 
 _generer_partie()
+
+def _afficher_etat(detective, verite):
+    nombre_suspects = len(detective["suspects_identifies"])
+    nombre_indice=len(detective["indices_trouves"])
+    print("--- État de l'enquête — Chapitre", detective["chapitre"], "---")
+    print("Score du détective :", detective["score"])
+    print("Suspets identifiés(","",nombre_suspects,"/7)",detective["suspects_identifies"])
+    print("Indices trouvés(","",nombre_indice,"/7)",detective["indices_trouves"])
+
+def _reveler_indice(detective,code,verite)
+
 
 
 
