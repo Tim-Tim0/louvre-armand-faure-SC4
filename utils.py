@@ -18,7 +18,7 @@ def charger_fichier(nom):
 
 
 def ecrire_json(donnees, nom):
-    with open("chemin(nom)", "a", encoding="utf-8") as f1:
+    with open(chemin(nom), "w", encoding="utf-8") as f1:
         json.dump(donnees, f1, ensure_ascii=False, indent=4)
 
 
