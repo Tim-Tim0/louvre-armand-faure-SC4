@@ -9,7 +9,7 @@ def chemin(nom):
 
 
 def charger_fichier(nom):
-    with open(chemin(nom), encoding='utf-8') as f:
+    with open(chemin(nom),"r", encoding='utf-8') as f:
         return json.load(f)
 
 
@@ -19,17 +19,16 @@ def ecrire_json(donnees, nom):
 
 
 def noter_au_journal(message):
-    with open("data/journal_enquete.txt", "a", encoding="utf-8") as f2:
-        f2.write(message + "\n")
+    with open("data/journal_enquete.txt", "a", encoding="utf-8") as f:
+        f.write(message + "\n")
 
 
 def remplacer_rapport(contenu):
-    with open("data/rapport_final.txt", "w", encoding="utf-8") as f3:
-        f3.write(contenu)
+    with open("data/rapport_final.txt", "w", encoding="utf-8") as f:
+        f.write(contenu)
 
 
 def trier(scores):
-    def trier(scores:{}):
         liste:[]
         for code in scores:
             liste.append((code, scores[code]))

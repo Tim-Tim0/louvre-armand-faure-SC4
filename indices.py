@@ -1,3 +1,4 @@
+import personnages
 import utils
 def choisir_indices(type_affaire):
     if type_affaire == "faux_vol":
@@ -21,32 +22,53 @@ def _cibles(role, verite):
     if role == "contournement_alarme" or role == "temoignage_contradictoire":
         if complice != None :
             implique.append(complice)
-        else :
+        elif coupable_pricipal != None :
             implique.append(coupable_pricipal)
 
     elif role == "empreinte_gants" or role == "chronologie_trou" :
-        implique.append(coupable_pricipal)
+        if coupable_pricipal != None :
+            implique.append(coupable_pricipal)
 
     elif role == "extrait_camera":
         if type_affaire == "mise en scene" :
-            implique.append(visiteur_piege)
-        else :
+            if visiteur_piege != None :
+                implique.append(visiteur_piege)
+        elif coupable_pricipal != None :
             implique.append(coupable_pricipal)
 
 
     elif role == "mise_en_scene":
-        implique.append(visiteur_piege)
+        if visiteur_piege != None :
+            implique.append(visiteur_piege)
 
     elif role == "alibi_solide":
-        innocente.append(visiteur_piege)
+        for visiteur in personnages.VISITEURS :
+            if visiteur[0] != coupable_pricipal and visiteur[0] != visiteur_piege :
+                innocente.append(visiteur[0])
 
 
 
     elif role == "faux_vol":
+        for visiteur in personnages.VISITEURS :
+            innocente.append(visiteur[0])
+
+    return implique, innocente
 
 
+def cartes_trouvees(detective,verite) :
+    cartes = []
+    donnees = utils.charger_fichier("indices.json")
 
-    return(implique, innocente)
+    for code in detective["indices.json"] :
+        for indices in donnees :
+            if indices["id"] == code :
+                implique,innocente = _cibles(indices["role"],verite)
+                indices["implique"] = implique
+                indices["innocente"] = innocente
+                cartes.append(indices)
+
+    return cartes
+
 
 
 
@@ -55,7 +77,7 @@ def analyser(detective,verite) :
     scores={}
     hypothese=[]
 
-    for code in ["scores_de_base"] :
+    for code in verite["scores_de_base"] :
         scores[code]= verite["scores_de_base"][code]
 
     for indice in cartes_trouvees(detective,verite) :
@@ -71,6 +93,8 @@ def analyser(detective,verite) :
         elif scores[code] < 0:
             scores[code] = 0
 
+        nom = personnages.CODES[code]
+
         if scores[code] >= 70:
             hypothese.append(nom , " : tres suspect")
 
@@ -80,14 +104,21 @@ def analyser(detective,verite) :
         elif scores[code] <= 10:
             hypothese.append(nom , " : quasiment innocente")
 
-    detective["hypotheses"] = hypotheses
+    detective["hypotheses"] = hypothese
 
     return scores
 
 
 def afficher_cartes(detective,verite):
+    for indice in cartes_trouvees(detective,verite) :
+        print(indice["titre"])
+        print(indice["texte"])
+        print()
 
-def afficher_scores(scores)
+def afficher_scores(scores):
+    for code,score in utils.trier(scores) :
+        print(personnages.CODES[code], ":", score, "/100")
+
 
 
 
