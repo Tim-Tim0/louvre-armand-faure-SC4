@@ -2,7 +2,6 @@ import random
 import utils
 import personnages
 
-
 def entrer():
     print("Appuyez sur Entrée pour continuer")
 
@@ -44,20 +43,23 @@ def _generer_partie():
 
                         #dictionnaire verite
     verite = {"coupable_principal": coupable_principal,"complice": complice,"type_affaire": affaires,"innocente": innocente,"vol_au_depart": vol_au_depart,"scores_de_base": score_de_base}
+    utils.ecrire_json(verite, "verite_partie.json")
     return verite
 
-
-
-
-
-
-
-
-
-
-
-
 _generer_partie()
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

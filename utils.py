@@ -5,11 +5,7 @@ import json
 
 
 def chemin(nom):
-    chemin_fichier = "data/" + nom
-    if  os.path.exists(chemin_fichier):
-        return chemin_fichier
-    else:
-        None
+    return "data/" + nom
 
 
 def charger_fichier(nom):
