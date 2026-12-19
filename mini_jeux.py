@@ -5,7 +5,7 @@ from utils import charger_fichier
 def _charger_enigme(identifiant):
     for enigme in charger_fichier("enigmes.json"):
         if enigme["id"] == identifiant:
-    return enigme
+            return enigme
     return {}
 
 def _normaliser(texte):
@@ -58,7 +58,7 @@ def incoherence(detective, verite):
 
     type_affaire = verite["type_affaire"]
     version = {}
-    for element in egnime["versions"] :
+    for element in enigme["versions"] :
         if element["type"] == type_affaire:
             version = element
 
@@ -88,7 +88,7 @@ def horaires(detective):
     if enigme == {}:
         return False
 
-    evenements = egnime["evenements"]
+    evenements = enigme["evenements"]
     choix = []
     lettres = "abcdefghijklmnopqrstuvwxyz"
 
