@@ -1,8 +1,7 @@
 import random
-from idlelib import zzdummy
-
 import utils
 import personnages
+import indices
 import main
 detective = {
     "nom": "Paul",
@@ -76,7 +75,37 @@ def _afficher_etat(detective, verite):
     print("Suspets identifiés(","",nombre_suspects,"/7)",detective["suspects_identifies"])
     print("Indices trouvés(","",nombre_indice,"/7)",detective["indices_trouves"])
 
-def _reveler_indice(detective,code,verite)
+def _relever_indice(detective, code, verite):
+    affaire = verite["type_affaire"]
+    indices_disponibles = indices.choisir_indices(affaire)
+    if code in indices_disponibles and code not in detective["indices_trouves"]:
+        detective["indices_trouves"].append(code)
+
+def _chapitre1(detective, contexte, verite):
+    print("=" * 60)
+    print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
+    print("=" * 60)
+
+    print("Détective", detective["nom"], ", quatre bijoux ont disparu du musée du Louvre.")
+    print("Votre mission est de résoudre cette affaire.")
+    print()
+
+    objets = utils.charger_fichier("objets_voles.json")
+
+    print("Liste des pièces disparues :")
+
+    for bijou in objets:
+        print(bijou["id"], "-", bijou["nom"], "-", bijou["emplacement"],
+              "-", bijou["vitrine"], "-", bijou["valeur_estimee"], "€")
+
+    print("Valeur totale estimée :", verite["vol_au_depart"], "€")
+    print("L'enquête commence.")
+
+    utils.noter_au_journal("Découverte du vol des quatre bijoux du Louvre.")
+
+    detective["chapitre"] = 2
+
+    entrer()
 
 
 
