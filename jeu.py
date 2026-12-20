@@ -3,19 +3,6 @@ import utils
 import personnages
 import indices
 import main
-detective = {
-    "nom": "Paul",
-    "chapitre": 3,
-    "score": 35,
-    "suspects_identifies": ["kki","mimi"],
-    "indices_trouves": []
-}
-
-verite = {
-    "type_affaire": "voleur_unique"
-}
-
-
 
 def entrer():
     print("Appuyez sur Entrée pour continuer")
