@@ -68,31 +68,35 @@ def _relever_indice(detective, code, verite):
     if code in indices_disponibles and code not in detective["indices_trouves"]:
         detective["indices_trouves"].append(code)
 
-def _chapitre1(detective, contexte, verite):
-    print("=" * 60)
+def chapitre1(detective,contexte,verite):
+    print("==============================================================")
     print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
-    print("=" * 60)
-
-    print("Détective", detective["nom"], ", quatre bijoux ont disparu du musée du Louvre.")
-    print("Votre mission est de résoudre cette affaire.")
-    print()
-
-    objets = utils.charger_fichier("objets_voles.json")
-
+    print("==============================================================")
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.")
+    print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
+    print(detective["nom"],", il faut venir immédiatement ! Cette nuit, la Galerie d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+    print("Liste des piéces disparues:")
     print("Liste des pièces disparues :")
+    print("• O001 — Collier de la Reine — vitrine V12, Galerie d'Apollon — 8 500 000 €")
+    print("• O002 — Diadème impérial — vitrine V14, Galerie d'Apollon — 6 200 000 €")
+    print("• O003 — Broche des Bourbon — vitrine V16, Galerie d'Apollon — 3 100 000 €")
+    print("• O004 — Bracelet de l'Impératrice — vitrine V18, Galerie d'Apollon — 2 800 000 €")
+    print("Valeur totale estimée : 20 600 000 €")
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme neutralisé, et un personnel sous le choc. L'enquête commence.")
+    print("Appuyez sur Entrée pour continuer…")
 
-    for bijou in objets:
-        print(bijou["id"], "-", bijou["nom"], "-", bijou["emplacement"],
-              "-", bijou["vitrine"], "-", bijou["valeur_estimee"], "€")
+def chapitre2(detective,contexte,verite):
+    print("==============================================================")
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("==============================================================")
+    print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
 
-    print("Valeur totale estimée :", verite["vol_au_depart"], "€")
-    print("L'enquête commence.")
 
-    utils.noter_au_journal("Découverte du vol des quatre bijoux du Louvre.")
 
-    detective["chapitre"] = 2
 
-    entrer()
+
+
+
 
 
 
