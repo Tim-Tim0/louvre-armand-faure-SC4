@@ -2,7 +2,13 @@ import random
 import utils
 import personnages
 import indices
-import main
+from mini_jeux import enigme_logique
+
+verite= utils.charger_fichier("verite_partie.json")
+objets = utils.charger_fichier("objets_voles.json")
+indice = utils.charger_fichier("indices.json")
+visiteur= utils.charger_fichier("visiteurs.json")
+employes = utils.charger_fichier("employes.json")
 
 def entrer():
     print("Appuyez sur Entrée pour continuer")
@@ -76,23 +82,53 @@ def chapitre1(detective,contexte,verite):
     print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
     print(detective["nom"],", il faut venir immédiatement ! Cette nuit, la Galerie d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
     print("Liste des piéces disparues:")
-    print("Liste des pièces disparues :")
-    print("• O001 — Collier de la Reine — vitrine V12, Galerie d'Apollon — 8 500 000 €")
+    print(objets[0])
+    print(objets[1])
+    print(objets[2])
+    print(objets[3])
     print("• O002 — Diadème impérial — vitrine V14, Galerie d'Apollon — 6 200 000 €")
     print("• O003 — Broche des Bourbon — vitrine V16, Galerie d'Apollon — 3 100 000 €")
     print("• O004 — Bracelet de l'Impératrice — vitrine V18, Galerie d'Apollon — 2 800 000 €")
-    print("Valeur totale estimée : 20 600 000 €")
+    print("Valeur totale estimée :",verite["vol_au_depart"])
     print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme neutralisé, et un personnel sous le choc. L'enquête commence.")
-    print("Appuyez sur Entrée pour continuer…")
+    utils.noter_au_journal("Chapitre 1 : découverte de la disparition des quatre bijoux.")
+    detective["chapitre"]=2
+    entrer()
 
 def chapitre2(detective,contexte,verite):
     print("==============================================================")
     print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
     print("==============================================================")
     print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
+    print("les serrures",objets[0]["vitrine"],",",objets[1]["vitrine"],",",objets[2]["vitrine"],",",objets[3]["vitrine"],indice[0]["texte"])
+    _relever_indice(detective, "I01", verite)
+    if enigme_logique(detective) == False:
+        print("la port est forcée vous accedez aux caméras : vous perdez des points")
+    else:
+        print("Bien vu, la porte s'ouvre , vous accedez aux caméras")
+    print("La salle des caméras est ouverte. Les images sont copiées ; leur analyse demandera quelques heures (elle sera disponible au chapitre 4).")
+    utils.noter_au_journal("Chapitre 2 : entrée dans la salle des caméras.")
+    detective["chapitre"]=3
+    entrer()
 
-
-
+def chapitre3(detective,contexte,verite):
+    print("==============================================================")
+    print("CHAPITRE 3 — INTEROGATOIRES")
+    print("==============================================================")
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+    print(f"{visiteur[0]["code"]}-{visiteur[0]["nom"]}  ({visiteur[0]["role"]})")
+    print(f"{visiteur[1]["code"]}-{visiteur[1]["nom"]}  ({visiteur[1]["role"]})")
+    print(f"{visiteur[2]["code"]}-{visiteur[2]["nom"]}  ({visiteur[2]["role"]})")
+    print(f"{visiteur[3]["code"]}-{visiteur[3]["nom"]}  ({visiteur[3]["role"]})")
+    print(f"{visiteur[4]["code"]}-{visiteur[4]["nom"]}  ({visiteur[4]["role"]})")
+    print(f"{visiteur[5]["code"]}-{visiteur[5]["nom"]}  ({visiteur[5]["role"]})")
+    print(f"{visiteur[6]["code"]}-{visiteur[6]["nom"]}  ({visiteur[6]["role"]})")
+    print("Cinq employés étaient de service :")
+    print(f"{employes[0]["code"]}-{employes[0]["nom"]}  ({employes[0]["role"]})")
+    print(f"{employes[1]["code"]}-{employes[1]["nom"]}  ({employes[1]["role"]})")
+    print(f"{employes[2]["code"]}-{employes[2]["nom"]}  ({employes[2]["role"]})")
+    print(f"{employes[3]["code"]}-{employes[3]["nom"]}  ({employes[3]["role"]})")
+    print(f"{employes[4]["code"]}-{employes[4]["nom"]}  ({employes[4]["role"]})")
 
 
 
