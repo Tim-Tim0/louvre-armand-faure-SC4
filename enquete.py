@@ -46,4 +46,4 @@ def interroger(detective, code, verite, contexte):
                 if code not in detective["suspects_identifies"]:
                     detective["suspects_identifies"].append(code)
             return
-        print("Aucun témoignage trouvé.")
+    print("Aucun témoignage trouvé.")
