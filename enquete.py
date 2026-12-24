@@ -7,10 +7,10 @@ def trouver_personne(code):
     for visiteur in personnages.VISITEURS:
         if visiteur[0] == code:
             return "visiteur", visiteur[1], visiteur[2]
-
     for employe in personnages.EMPLOYES:
         if employe[0] == code:
             return "employe", employe[1], employe[2]
+    return None, None, None
 
 
 
@@ -19,6 +19,7 @@ def interroger(detective, code, verite, contexte):
 
     if categorie == None:
         print("Personnage inconnu.")
+        return
 
     if code == verite["coupable_principal"] or code == verite["complice"]:
         statut = "coupable"
@@ -44,5 +45,5 @@ def interroger(detective, code, verite, contexte):
             if categorie == "visiteur":
                 if code not in detective["suspects_identifies"]:
                     detective["suspects_identifies"].append(code)
-
-    print("Aucun témoignage trouvé.")
+            return
+        print("Aucun témoignage trouvé.")

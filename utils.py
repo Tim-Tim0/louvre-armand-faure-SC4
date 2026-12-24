@@ -29,7 +29,7 @@ def remplacer_rapport(contenu):
 
 
 def trier(scores):
-        liste:[]
+        liste = []
         for code in scores:
             liste.append((code, scores[code]))
         for i in range(len(liste)):

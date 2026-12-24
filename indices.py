@@ -30,7 +30,7 @@ def _cibles(role, verite):
             implique.append(coupable_pricipal)
 
     elif role == "extrait_camera":
-        if type_affaire == "mise en scene" :
+        if type_affaire == "mise_en_scene":
             if visiteur_piege != None :
                 implique.append(visiteur_piege)
         elif coupable_pricipal != None :
@@ -59,7 +59,7 @@ def cartes_trouvees(detective,verite) :
     cartes = []
     donnees = utils.charger_fichier("indices.json")
 
-    for code in detective["indices.json"] :
+    for code in detective["indices_trouves"]:
         for indices in donnees :
             if indices["id"] == code :
                 implique,innocente = _cibles(indices["role"],verite)
@@ -96,16 +96,15 @@ def analyser(detective,verite) :
         nom = personnages.CODES[code]
 
         if scores[code] >= 70:
-            hypothese.append(nom , " : tres suspect")
+            hypothese.append(nom + " : très suspect, concentrer les recherches.")
 
         elif scores[code] >= 45:
-            hypothese.append(nom , " : suspect")
+            hypothese.append(nom + " : suspect, à interroger en priorité.")
 
         elif scores[code] <= 10:
-            hypothese.append(nom , " : quasiment innocente")
+            hypothese.append(nom + " : quasiment innocenté.")
 
     detective["hypotheses"] = hypothese
-
     return scores
 
 

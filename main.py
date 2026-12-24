@@ -15,7 +15,9 @@ def titre():
     print("-"*20)
 
 def main():
-    nom=input("choisir un nom : ")
+    nom = input("choisir un nom : ")
+    while nom == "":
+        nom = input("choisir un nom : ")
     detective = {"nom": nom,"chapitre": 1,"score": 0,"suspects_identifies": [],"indices_trouves": []}
     titre()
     time.sleep(1)

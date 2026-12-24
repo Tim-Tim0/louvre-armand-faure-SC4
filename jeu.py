@@ -65,18 +65,19 @@ def _generer_partie():
 
 def _afficher_etat(detective, verite):
     nombre_suspects = len(detective["suspects_identifies"])
-    nombre_indice = len(detective["indices_trouves"])
+    nombre_indices = len(detective["indices_trouves"])
     total_indices = len(indices.choisir_indices(verite["type_affaire"]))
-
-    noms_suspects = []
-
-    for code in detective["suspects_identifies"]:
-        noms_suspects.append(personnages.CODES[code])
 
     print("--- État de l'enquête — Chapitre", detective["chapitre"], "---")
     print("Score du détective :", detective["score"])
-    print(f"Suspects identifiés ({nombre_suspects}/{len(visiteur)}) :", noms_suspects)
-    print(f"Indices trouvés ({nombre_indice}/{total_indices}) :", detective["indices_trouves"])
+
+    print("Suspects identifiés", nombre_suspects, "/7")
+    for code in detective["suspects_identifies"]:
+        print(personnages.CODES[code])
+
+    print("Indices trouvés", nombre_indices, "/", total_indices)
+    for code in detective["indices_trouves"]:
+        print(code)
 
 
 def _relever_indice(detective, code, verite):

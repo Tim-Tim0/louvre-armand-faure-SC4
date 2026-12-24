@@ -65,7 +65,7 @@ def incoherence(detective, verite):
     if version == {} :
         return False
 
-    print(version["Qu'est ce qui vous semble incoherent ?"])
+    print(version["question"])
     for lettre in version["choix"]:
         print(lettre, version["choix"][lettre])
     tentatives = 0
