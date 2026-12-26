@@ -2,6 +2,7 @@ import random
 import utils
 import personnages
 import indices
+from sauvegarde import verifier,charger,sauvegarder,effacer
 from mini_jeux import enigme_logique, mots_cles
 from enquete import interroger
 
@@ -191,3 +192,42 @@ def _chapitre3(detective, contexte, verite):
 
     detective["chapitre"] = 4
     entrer()
+
+def debuter_enquete(detective):
+    if verifier() == False:
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+    else:
+        choix = ""
+        while choix not in ["oui", "non"]:
+            choix = input("Voulez-vous reprendre votre partie ? (oui/non) : ")
+            if choix == "oui":
+                print("Chargement de votre partie !")
+                detective, contexte, verite = charger()
+                _afficher_etat(detective, verite)
+            elif choix == "non":
+                print("Chargement d'une nouvelle partie !")
+                verite = _generer_partie()
+                contexte = {"interroges": []}
+    if detective["chapitre"] == 1:
+        _chapitre1(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 2:
+        _chapitre2(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 3:
+        _chapitre3(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 4:
+        _chapitre4(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 5:
+        _chapitre5(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 6:
+        _chapitre6(detective, contexte, verite)
+        effacer()
+
+
+
+
